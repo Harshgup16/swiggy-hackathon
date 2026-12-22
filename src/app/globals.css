@@ -1,0 +1,82 @@
+@import "tailwindcss";
+
+@theme inline {
+  --color-bg: #ffffff;
+  --color-band: #f8f8f8;
+  --color-ink: #1c1c1c;
+  --color-muted: #696969;
+  --color-subtle: #9c9c9c;
+  --color-line: #e8e8e8;
+  --color-swiggy: #fc8019;
+  --color-squad-yellow: #ffd400;
+  --color-rating-green: #267e3e;
+  --color-offer-blue: #256fef;
+  --color-danger: #d93025;
+  --font-sans: "Plus Jakarta Sans", "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+}
+
+html,
+body {
+  background-color: #ffffff;
+  color: #1c1c1c;
+  font-family: var(--font-sans);
+  overflow-x: clip;
+  -webkit-font-smoothing: antialiased;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.delivery-card {
+  transition: box-shadow 280ms cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 280ms cubic-bezier(0.22, 1, 0.36, 1),
+    transform 280ms cubic-bezier(0.22, 1, 0.36, 1);
+  border: 1px solid transparent;
+}
+.delivery-card:hover {
+  border-color: #e8e8e8;
+  box-shadow: 0 4px 18px rgba(28, 28, 28, 0.08);
+}
+.delivery-card:hover .delivery-card-img {
+  transform: scale(1.045);
+}
+.delivery-card-img {
+  transition: transform 360ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.tab-underline {
+  transition: transform 220ms cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 220ms ease-out;
+}
+
+.carousel-item-img {
+  transition: transform 260ms cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 260ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+.group:hover .carousel-item-img {
+  transform: scale(1.05);
+  box-shadow: 0 8px 20px rgba(28, 28, 28, 0.12);
+}
+
+.chip-btn {
+  transition: background-color 160ms ease-out, border-color 160ms ease-out,
+    color 160ms ease-out, transform 120ms ease-out;
+}
+.chip-btn:active {
+  transform: scale(0.97);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .delivery-card,
+  .delivery-card-img,
+  .tab-underline,
+  .carousel-item-img,
+  .chip-btn {
+    transition: none !important;
+  }
+}
